@@ -2,26 +2,48 @@
 @model CarritoIngenieriaSoftware.Web.Pages.IndexModel
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CarritoIngenieriaSoftware</title>
+    <title>Demo Carrito de Ventas</title>
+    <link rel="stylesheet" href="~/css/store.css" />
 </head>
 <body>
-    <main>
-        <h1>CarritoIngenieriaSoftware</h1>
-        <p>Base DDD + Razor + API JSON</p>
+    <header class="store-header">
+        <h1>Demo Carrito de Ventas</h1>
+        <p>Frontend shell con Razor + JavaScript vanilla</p>
+    </header>
 
-        <h2>System Info</h2>
-        <ul>
-            <li><strong>Name:</strong> @Model.SystemInfo.Name</li>
-            <li><strong>Version:</strong> @Model.SystemInfo.Version</li>
-            <li><strong>Environment:</strong> @Model.SystemInfo.Environment</li>
-            <li><strong>UTC Now:</strong> @Model.SystemInfo.UtcNow.ToString("u")</li>
-        </ul>
+    <main class="store-layout">
+        <section class="catalog-section" aria-labelledby="catalog-title">
+            <h2 id="catalog-title">Productos</h2>
+            <div id="product-grid" class="product-grid"></div>
+        </section>
 
-        <p>API endpoint: <code>/api/system-info</code></p>
+        <aside class="cart-section" aria-labelledby="cart-title">
+            <h2 id="cart-title">Carrito</h2>
+            <div id="cart-items" class="cart-items">
+                <p class="empty-state">Tu carrito esta vacio.</p>
+            </div>
+
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="subtotal-amount">$0.00</strong>
+                </div>
+                <div class="summary-row total-row">
+                    <span>Total</span>
+                    <strong id="total-amount">$0.00</strong>
+                </div>
+            </div>
+
+            <button id="clear-cart-btn" class="btn btn-secondary" type="button">
+                Vaciar carrito
+            </button>
+        </aside>
     </main>
+
+    <script src="~/js/store.js"></script>
 </body>
 </html>

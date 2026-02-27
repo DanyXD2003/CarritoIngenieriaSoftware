@@ -36,3 +36,29 @@ Pruebas manuales:
 - UI: `GET http://localhost:5000/`
 
 Nota: el puerto puede variar según tu entorno de ASP.NET Core.
+
+## Fase 2 - Frontend Shell
+
+La interfaz principal (`/`) ahora funciona como un cascaron de tienda para demostracion:
+
+- Catalogo de 4 productos estaticos.
+- Carrito manejado en memoria con JavaScript (sin backend ni base de datos).
+- Acciones de agregar, quitar y vaciar carrito.
+- Calculo de subtotal y total (sin impuestos).
+
+### Validacion manual de la interfaz
+
+1. Ejecutar `dotnet run --project src/CarritoIngenieriaSoftware.Web`
+2. Abrir `http://localhost:5000/`
+3. Verificar que:
+- Se muestran 4 tarjetas de productos.
+- Al agregar productos se actualizan subtotal/total.
+- El boton `Vaciar carrito` limpia todos los items.
+
+### Evidencia de flujo Git
+
+Para mostrar historial de ramas, merges y versionado:
+
+```bash
+git log --oneline --graph --decorate --all
+```
