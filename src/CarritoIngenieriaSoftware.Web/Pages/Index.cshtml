@@ -1,0 +1,27 @@
+@page
+@model CarritoIngenieriaSoftware.Web.Pages.IndexModel
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CarritoIngenieriaSoftware</title>
+</head>
+<body>
+    <main>
+        <h1>CarritoIngenieriaSoftware</h1>
+        <p>Base DDD + Razor + API JSON</p>
+
+        <h2>System Info</h2>
+        <ul>
+            <li><strong>Name:</strong> @Model.SystemInfo.Name</li>
+            <li><strong>Version:</strong> @Model.SystemInfo.Version</li>
+            <li><strong>Environment:</strong> @Model.SystemInfo.Environment</li>
+            <li><strong>UTC Now:</strong> @Model.SystemInfo.UtcNow.ToString("u")</li>
+        </ul>
+
+        <p>API endpoint: <code>/api/system-info</code></p>
+    </main>
+</body>
+</html>

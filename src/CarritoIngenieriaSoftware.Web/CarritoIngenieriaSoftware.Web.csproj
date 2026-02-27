@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <RootNamespace>CarritoIngenieriaSoftware.Web</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../CarritoIngenieriaSoftware.Application/CarritoIngenieriaSoftware.Application.csproj" />
+    <ProjectReference Include="../CarritoIngenieriaSoftware.Infrastructure/CarritoIngenieriaSoftware.Infrastructure.csproj" />
+  </ItemGroup>
+</Project>
