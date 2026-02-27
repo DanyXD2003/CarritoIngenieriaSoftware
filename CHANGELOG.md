@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.1 - 2026-02-27
+
+- Limpieza del repositorio para dejar solo el proyecto Web minimo de demostracion.
+- Eliminacion de capas y codigo backend no usados (`Domain`, `Application`, `Infrastructure`).
+- Se conserva frontend funcional de carrito en memoria (Q, IVA 12%, envio Q40).
+
 ## v0.2.0 - 2026-02-27
 
 - Se agrega frontend shell de carrito en la pagina principal (`/`).
