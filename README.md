@@ -32,8 +32,8 @@ dotnet run --project src/CarritoIngenieriaSoftware.Web
 
 Pruebas manuales:
 
-- API: `GET http://localhost:5000/api/system-info`
-- UI: `GET http://localhost:5000/`
+- API: `GET http://localhost:5050/api/system-info`
+- UI: `GET http://localhost:5050/`
 
 Nota: el puerto puede variar según tu entorno de ASP.NET Core.
 
@@ -44,15 +44,15 @@ La interfaz principal (`/`) ahora funciona como un cascaron de tienda para demos
 - Catalogo de 4 productos estaticos.
 - Carrito manejado en memoria con JavaScript (sin backend ni base de datos).
 - Acciones de agregar, quitar y vaciar carrito.
-- Calculo de subtotal y total (sin impuestos).
+- Calculo de subtotal, impuestos (12%), envio (Q40) y total.
 
 ### Validacion manual de la interfaz
 
 1. Ejecutar `dotnet run --project src/CarritoIngenieriaSoftware.Web`
-2. Abrir `http://localhost:5000/`
+2. Abrir `http://localhost:5050/`
 3. Verificar que:
 - Se muestran 4 tarjetas de productos.
-- Al agregar productos se actualizan subtotal/total.
+- Al agregar productos se actualizan subtotal/impuestos/envio/total.
 - El boton `Vaciar carrito` limpia todos los items.
 
 ### Evidencia de flujo Git
