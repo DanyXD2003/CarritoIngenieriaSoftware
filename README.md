@@ -1,28 +1,22 @@
 # CarritoIngenieriaSoftware
 
-Base inicial del proyecto con arquitectura DDD en 4 capas:
+Demo frontend de carrito de ventas para ejercicio de flujo Git profesional.
 
-- `Domain`: entidades y reglas del dominio.
-- `Application`: casos de uso, contratos y servicios de aplicación.
-- `Infrastructure`: persistencia (`DbContext`) e implementaciones técnicas.
-- `Web`: host ASP.NET Core con Razor Pages y endpoints JSON (`/api`).
+## Alcance actual
 
-## Arquitectura y regla de dependencias
+- Proyecto minimo con una sola aplicacion Web (Razor Pages + JavaScript vanilla).
+- Catalogo estatico de 4 productos.
+- Carrito en memoria (sin backend ni base de datos).
+- Moneda en quetzales (`Q`).
+- Resumen de compra con:
+- Subtotal
+- Impuestos (12%)
+- Envio fijo (Q40)
+- Total
 
-La dirección de dependencias es estricta:
+## Ejecucion local
 
-- `Domain` no depende de otras capas.
-- `Application` depende de `Domain`.
-- `Infrastructure` depende de `Application` y `Domain`.
-- `Web` depende de `Application` e `Infrastructure`.
-
-## Convención de API
-
-Los endpoints bajo `/api` devuelven JSON plano (sin envoltorios tipo `data/success/errors`).
-
-## Ejecución local
-
-Desde la raíz del repositorio:
+Desde la raiz del repositorio:
 
 ```bash
 dotnet restore
@@ -30,34 +24,18 @@ dotnet build
 dotnet run --project src/CarritoIngenieriaSoftware.Web
 ```
 
-Pruebas manuales:
+La configuracion de lanzamiento abre por defecto en:
 
-- API: `GET http://localhost:5050/api/system-info`
-- UI: `GET http://localhost:5050/`
+- `http://localhost:5050/`
 
-Nota: el puerto puede variar según tu entorno de ASP.NET Core.
+## Validacion manual
 
-## Fase 2 - Frontend Shell
+1. Abrir `http://localhost:5050/`.
+2. Verificar que se muestran 4 tarjetas de productos.
+3. Agregar productos y comprobar actualizacion de subtotal, impuestos, envio y total.
+4. Probar `Quitar` y `Vaciar carrito`.
 
-La interfaz principal (`/`) ahora funciona como un cascaron de tienda para demostracion:
-
-- Catalogo de 4 productos estaticos.
-- Carrito manejado en memoria con JavaScript (sin backend ni base de datos).
-- Acciones de agregar, quitar y vaciar carrito.
-- Calculo de subtotal, impuestos (12%), envio (Q40) y total.
-
-### Validacion manual de la interfaz
-
-1. Ejecutar `dotnet run --project src/CarritoIngenieriaSoftware.Web`
-2. Abrir `http://localhost:5050/`
-3. Verificar que:
-- Se muestran 4 tarjetas de productos.
-- Al agregar productos se actualizan subtotal/impuestos/envio/total.
-- El boton `Vaciar carrito` limpia todos los items.
-
-### Evidencia de flujo Git
-
-Para mostrar historial de ramas, merges y versionado:
+## Evidencia de Git
 
 ```bash
 git log --oneline --graph --decorate --all
