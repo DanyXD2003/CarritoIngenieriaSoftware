@@ -26,15 +26,20 @@
     }
   ];
 
+  const TAX_RATE = 0.12;
+  const SHIPPING_COST = 40.0;
+
   const cart = new Map();
 
   const productGrid = document.getElementById("product-grid");
   const cartItems = document.getElementById("cart-items");
   const subtotalAmount = document.getElementById("subtotal-amount");
+  const taxAmount = document.getElementById("tax-amount");
+  const shippingAmount = document.getElementById("shipping-amount");
   const totalAmount = document.getElementById("total-amount");
   const clearCartButton = document.getElementById("clear-cart-btn");
 
-  const formatCurrency = (value) => `$${value.toFixed(2)}`;
+  const formatCurrency = (value) => `Q${value.toFixed(2)}`;
 
   const computeSubtotal = () => {
     let subtotal = 0;
@@ -70,7 +75,7 @@
   };
 
   const renderCart = () => {
-    if (!cartItems || !subtotalAmount || !totalAmount) {
+    if (!cartItems || !subtotalAmount || !taxAmount || !shippingAmount || !totalAmount) {
       return;
     }
 
@@ -97,8 +102,14 @@
     }
 
     const subtotal = computeSubtotal();
+    const taxes = subtotal * TAX_RATE;
+    const shipping = cart.size > 0 ? SHIPPING_COST : 0;
+    const total = subtotal + taxes + shipping;
+
     subtotalAmount.textContent = formatCurrency(subtotal);
-    totalAmount.textContent = formatCurrency(subtotal);
+    taxAmount.textContent = formatCurrency(taxes);
+    shippingAmount.textContent = formatCurrency(shipping);
+    totalAmount.textContent = formatCurrency(total);
   };
 
   const addToCart = (productId) => {
